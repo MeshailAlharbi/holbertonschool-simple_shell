@@ -15,5 +15,8 @@
 extern char **environ;
 
 int execute(char *cmd, char *name, unsigned int line_no);
+char *_getenv(const char *name);
+char *build_path(const char *dir, const char *cmd);
+char *find_path(char *cmd);
 
 #endif /* SHELL_H */
