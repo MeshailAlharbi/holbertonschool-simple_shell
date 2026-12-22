@@ -10,9 +10,9 @@
  */
 int execute(char *cmd, char *name, unsigned int line_no)
 {
-	char *args[2];
+	char *args[64];
 	pid_t pid;
-	int status = 0;
+	int status = 0, i = 0;
 
 	if (access(cmd, F_OK) == -1)
 	{
@@ -20,7 +20,9 @@ int execute(char *cmd, char *name, unsigned int line_no)
 		return (127);
 	}
 	args[0] = cmd;
-	args[1] = NULL;
+	while (args[i] != NULL && i < 63)
+		args[++i] = strtok(NULL, DELIM);
+	args[i] = NULL;
 	pid = fork();
 	if (pid == -1)
 	{
