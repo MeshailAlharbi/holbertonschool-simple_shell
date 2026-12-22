@@ -33,6 +33,11 @@ int main(int argc, char **argv)
 			free(line);
 			exit(status);
 		}
+		if (strcmp(cmd, "env") == 0)
+		{
+			status = print_env();
+			continue;
+		}
 		status = execute(cmd, argv[0], line_no);
 	}
 	if (interactive)

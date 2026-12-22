@@ -18,5 +18,6 @@ int execute(char *cmd, char *name, unsigned int line_no);
 char *_getenv(const char *name);
 char *build_path(const char *dir, const char *cmd);
 char *find_path(char *cmd);
+int print_env(void);
 
 #endif /* SHELL_H */
