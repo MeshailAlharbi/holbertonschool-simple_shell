@@ -26,8 +26,14 @@ int main(int argc, char **argv)
 			break;
 		line_no++;
 		cmd = strtok(line, DELIM);
-		if (cmd != NULL)
-			status = execute(cmd, argv[0], line_no);
+		if (cmd == NULL)
+			continue;
+		if (strcmp(cmd, "exit") == 0)
+		{
+			free(line);
+			exit(status);
+		}
+		status = execute(cmd, argv[0], line_no);
 	}
 	if (interactive)
 		printf("\n");
